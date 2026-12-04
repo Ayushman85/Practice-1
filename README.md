@@ -1,11 +1,54 @@
-<div align="center">
+# Plant Identifier AI
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+A responsive, lightweight web application that identifies plants from uploaded or captured photographs using server-side Gemini AI vision.
 
-  <h1>Built with AI Studio</h2>
+## Features
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+- Upload `JPG`, `JPEG`, `PNG`, or `WEBP` plant photographs via drag-and-drop or file picker
+- Capture photos directly using the device camera
+- Client-side image preview and automatic resizing for fast uploads
+- Server-side AI vision identification returning:
+  - **Common Name**
+  - **Scientific Name**
+  - **Other Names**
+  - **Plant Description**
+  - **Confidence**
+- Honest handling of non-plant images, blurry photos, and multiple-plant scenes
+- Clean, light-theme botanical interface responsive across desktop, tablet, and mobile browsers
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+## Project Structure
 
-</div>
+- `index.html` — Root HTML entry point
+- `src/App.tsx` — Main application interface and upload/identification workflow
+- `src/components/ResultCard.tsx` — Structured botanical identification readout
+- `src/components/CameraModal.tsx` — In-browser camera viewfinder with device picker fallback
+- `src/utils/image.ts` — Image format validation and canvas optimization
+- `server.ts` — Express server handling `/api/identify` and Vite middleware / static serving
+
+## Local Development
+
+1. Install dependencies:
+   ```bash
+   npm install
+   ```
+2. Create an environment file from the example:
+   ```bash
+   cp .env.example .env
+   ```
+3. Set `GEMINI_API_KEY` in `.env` with your Gemini API key.
+4. Start the development server:
+   ```bash
+   npm run dev
+   ```
+   Open `http://localhost:3000` in your browser.
+
+## Production Build & Deployment
+
+Build the frontend bundle and start the production server:
+
+```bash
+npm run build
+NODE_ENV=production npm start
+```
+
+The server listens on `process.env.PORT` (default `3000`) and serves both the `/api/identify` endpoint and the built static site from `dist/`.

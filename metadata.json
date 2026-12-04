@@ -1,0 +1,6 @@
+{
+  "name": "Plant Identifier AI",
+  "description": "Upload or capture a photograph of any plant to identify its common name, scientific name, alternative names, description, and confidence using AI vision.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
